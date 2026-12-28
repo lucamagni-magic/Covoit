@@ -24,8 +24,8 @@
   ];
 
   const AVATAR_COLORS = [
-    '#0F766E', // mineral teal
-    '#2563EB', // cobalt blue
+    '#1A44AF', // royal blue (Macif)
+    '#0284C7', // sky blue (Macif)
     '#C2410C', // terracotta
     '#7C3AED', // soft indigo-violet
     '#BE123C', // muted rose

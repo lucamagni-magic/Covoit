@@ -1,19 +1,19 @@
 :root {
-  --bg: #f4f7f6;
-  --bg-subtle: #eaf0ee;
+  --bg: #f4f7fb;
+  --bg-subtle: #eaf0f8;
   --surface: #ffffff;
-  --surface-hover: #f8faf9;
-  --border: #dce4e0;
-  --border-strong: #c5d1cc;
+  --surface-hover: #f7f9fd;
+  --border: #d8e1ee;
+  --border-strong: #bccae0;
 
-  --text: #13211e;
-  --text-secondary: #4e615c;
-  --text-muted: #768883;
+  --text: #0f2240;
+  --text-secondary: #475b78;
+  --text-muted: #7285a0;
 
-  --accent: #0f766e;
-  --accent-hover: #0d625b;
-  --accent-soft: #e6f4f1;
-  --accent-soft-2: #cce9e4;
+  --accent: #1a44af;
+  --accent-hover: #14358a;
+  --accent-soft: #ebf1fc;
+  --accent-soft-2: #d5e2f9;
   --accent-ink: #ffffff;
 
   --amber: #c26a0c;
@@ -24,12 +24,12 @@
   --danger-soft: #fdeeee;
   --danger-border: #f3c4c4;
 
-  --blue: #2563eb;
-  --blue-soft: #ebf2fe;
+  --blue: #0369a1;
+  --blue-soft: #e0f2fe;
 
-  --shadow-sm: 0 1px 2px rgba(15, 33, 30, 0.04);
-  --shadow-md: 0 8px 24px rgba(15, 33, 30, 0.06), 0 1px 3px rgba(15, 33, 30, 0.04);
-  --shadow-lg: 0 20px 50px rgba(15, 33, 30, 0.14);
+  --shadow-sm: 0 1px 2px rgba(15, 34, 64, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 34, 64, 0.07), 0 1px 3px rgba(15, 34, 64, 0.04);
+  --shadow-lg: 0 20px 50px rgba(15, 34, 64, 0.16);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -41,22 +41,22 @@
 }
 
 [data-theme="dark"] {
-  --bg: #0f1615;
-  --bg-subtle: #16201e;
-  --surface: #182321;
-  --surface-hover: #1e2c29;
-  --border: #263633;
-  --border-strong: #354945;
+  --bg: #0c1322;
+  --bg-subtle: #121c30;
+  --surface: #152138;
+  --surface-hover: #1b2a47;
+  --border: #253657;
+  --border-strong: #334a73;
 
-  --text: #eaf1ef;
-  --text-secondary: #a8bbb6;
-  --text-muted: #7d938d;
+  --text: #edf2fa;
+  --text-secondary: #a7b8d4;
+  --text-muted: #7a8fb0;
 
-  --accent: #2bb5a8;
-  --accent-hover: #3dc7ba;
-  --accent-soft: #153532;
-  --accent-soft-2: #1c4743;
-  --accent-ink: #071917;
+  --accent: #5e8eff;
+  --accent-hover: #7aa3ff;
+  --accent-soft: #172a52;
+  --accent-soft-2: #1f386b;
+  --accent-ink: #081226;
 
   --amber: #f0a142;
   --amber-soft: #312312;
@@ -66,8 +66,8 @@
   --danger-soft: #381b1b;
   --danger-border: #6a2f2f;
 
-  --blue: #6aa2ff;
-  --blue-soft: #172740;
+  --blue: #78c3f3;
+  --blue-soft: #132d4a;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
@@ -150,7 +150,7 @@ svg {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 2px 8px rgba(26, 68, 175, 0.28);
 }
 
 .brand-mark svg {
@@ -656,7 +656,7 @@ svg {
 .day-pill.selected {
   border-color: var(--accent);
   background: var(--accent-soft);
-  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+  box-shadow: 0 0 0 2px rgba(26, 68, 175, 0.14);
 }
 
 .day-pill-top {
@@ -765,7 +765,7 @@ svg {
 }
 
 .trip-card.is-completed {
-  border-color: rgba(15, 118, 110, 0.35);
+  border-color: rgba(26, 68, 175, 0.35);
 }
 
 .trip-card.is-cancelled {
@@ -1075,7 +1075,7 @@ svg {
 .day-notes-input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  box-shadow: 0 0 0 3px rgba(26, 68, 175, 0.14);
 }
 
 .trip-role-popover {
@@ -1143,7 +1143,7 @@ svg {
 
 .plan-day-card.is-today {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+  box-shadow: 0 0 0 2px rgba(26, 68, 175, 0.16);
 }
 
 .plan-day-head {
@@ -1705,7 +1705,7 @@ svg {
 .input:focus, .select:focus, .textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  box-shadow: 0 0 0 3px rgba(26, 68, 175, 0.14);
 }
 
 .color-swatches {
@@ -1770,7 +1770,7 @@ svg {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 22, 20, 0.48);
+  background: rgba(10, 20, 42, 0.5);
   backdrop-filter: blur(2px);
   display: grid;
   place-items: center;
@@ -1915,7 +1915,7 @@ svg {
 }
 
 .toast.success svg {
-  color: #5eead4;
+  color: #78c3f3;
 }
 
 .toast.error {
