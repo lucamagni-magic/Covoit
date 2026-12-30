@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Foulée — Web app de course à pied pour calculer distance, temps, allure (min/km) et vitesse (km/h), avec temps de passage et convertisseur instantané." />
+  <meta name="theme-color" content="#1a44af" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Foulée" />
+  <title>Foulée — Calculateur de course à pied</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 9v4l2.8 1.8"/>
+            <path d="M9.5 2.5h5"/>
+            <path d="M12 2.5V5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Foulée</span>
+          <span class="brand-sub">Calculateur course à pied</span>
+        </div>
+      </div>
+
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Basculer entre mode clair et mode sombre" title="Changer de thème">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="container">
+      <!-- Mode selector -->
+      <section class="card calc-card" aria-label="Calculateur principal">
+        <div class="mode-header">
+          <p class="eyebrow">Que souhaitez-vous calculer ?</p>
+          <div class="segmented" role="tablist" aria-label="Grandeur à calculer">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="pace">
+              Allure / Vitesse
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="time">
+              Temps
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="distance">
+              Distance
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <!-- Inputs column -->
+          <div class="inputs-col">
+            <!-- Distance input group -->
+            <div class="field-group" id="groupDistance">
+              <div class="field-label-row">
+                <label for="inputDistance" class="field-label">Distance</label>
+                <div class="unit-toggle" role="group" aria-label="Unité de distance">
+                  <button type="button" class="unit-btn active" data-dist-unit="km">km</button>
+                  <button type="button" class="unit-btn" data-dist-unit="m">m</button>
+                </div>
+              </div>
+              <div class="input-with-unit">
+                <input
+                  id="inputDistance"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="10"
+                  value="10"
+                  aria-describedby="distHint"
+                />
+                <span class="input-unit" id="distUnitSuffix">km</span>
+              </div>
+              <div class="chip-row" aria-label="Distances rapides">
+                <button type="button" class="chip" data-preset-km="1">1 km</button>
+                <button type="button" class="chip" data-preset-km="5">5 km</button>
+                <button type="button" class="chip active" data-preset-km="10">10 km</button>
+                <button type="button" class="chip" data-preset-km="21.0975">Semi</button>
+                <button type="button" class="chip" data-preset-km="42.195">Marathon</button>
+              </div>
+              <p class="field-hint" id="distHint" hidden></p>
+            </div>
+
+            <!-- Time input group -->
+            <div class="field-group" id="groupTime">
+              <div class="field-label-row">
+                <span class="field-label">Temps</span>
+                <button type="button" class="link-btn" id="resetTimeBtn">Réinitialiser</button>
+              </div>
+              <div class="hms-row">
+                <label class="hms-box">
+                  <input id="inputHours" type="number" min="0" max="99" step="1" inputmode="numeric" value="0" placeholder="0" aria-label="Heures" />
+                  <span>h</span>
+                </label>
+                <span class="hms-sep" aria-hidden="true">:</span>
+                <label class="hms-box">
+                  <input id="inputMinutes" type="number" min="0" max="599" step="1" inputmode="numeric" value="50" placeholder="00" aria-label="Minutes" />
+                  <span>min</span>
+                </label>
+                <span class="hms-sep" aria-hidden="true">:</span>
+                <label class="hms-box">
+                  <input id="inputSeconds" type="number" min="0" max="59" step="1" inputmode="numeric" value="0" placeholder="00" aria-label="Secondes" />
+                  <span>s</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pace / Speed input group -->
+            <div class="field-group" id="groupSpeedPace" hidden>
+              <div class="field-label-row">
+                <span class="field-label" id="speedPaceLabel">Allure ou vitesse</span>
+                <div class="unit-toggle" role="group" aria-label="Saisir en allure ou vitesse">
+                  <button type="button" class="unit-btn active" data-rate-type="pace">min/km</button>
+                  <button type="button" class="unit-btn" data-rate-type="speed">km/h</button>
+                </div>
+              </div>
+
+              <div id="inputPaceWrap" class="hms-row two-cols">
+                <label class="hms-box">
+                  <input id="inputPaceMin" type="number" min="1" max="30" step="1" inputmode="numeric" value="5" placeholder="5" aria-label="Minutes par kilomètre" />
+                  <span>min</span>
+                </label>
+                <span class="hms-sep" aria-hidden="true">:</span>
+                <label class="hms-box">
+                  <input id="inputPaceSec" type="number" min="0" max="59" step="1" inputmode="numeric" value="0" placeholder="00" aria-label="Secondes par kilomètre" />
+                  <span>s / km</span>
+                </label>
+              </div>
+
+              <div id="inputSpeedWrap" class="input-with-unit" hidden>
+                <input
+                  id="inputSpeed"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="12"
+                  value="12"
+                  aria-label="Vitesse en km/h"
+                />
+                <span class="input-unit">km/h</span>
+              </div>
+
+              <p class="field-hint accent-hint" id="liveRateConversion">Équivaut à <strong>12,00 km/h</strong></p>
+            </div>
+
+            <div class="validation-msg" id="validationMsg" role="alert" hidden></div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-primary" id="saveCalcBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Sauvegarder
+              </button>
+              <button type="button" class="btn btn-ghost" id="copyResultBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copier
+              </button>
+            </div>
+          </div>
+
+          <!-- Result panel -->
+          <div class="result-panel" aria-live="polite">
+            <div class="result-badge" id="resultBadge">Résultat calculé</div>
+
+            <div class="result-primary">
+              <span class="result-label" id="primaryLabel">Allure moyenne</span>
+              <div class="result-value tabular" id="primaryValue">5:00 <small>min/km</small></div>
+            </div>
+
+            <div class="result-secondary-grid">
+              <div class="metric-tile">
+                <span class="metric-label" id="secLabel1">Vitesse moyenne</span>
+                <span class="metric-value tabular" id="secValue1">12,00 km/h</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label" id="secLabel2">Vitesse en m/s</span>
+                <span class="metric-value tabular" id="secValue2">3,33 m/s</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label" id="secLabel3">Allure au mile</span>
+                <span class="metric-value tabular" id="secValue3">8:03 min/mi</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label" id="secLabel4">Passage 400 m</span>
+                <span class="metric-value tabular" id="secValue4">2:00</span>
+              </div>
+            </div>
+
+            <div class="summary-line" id="resultSummary">
+              10 km parcourus en 50:00 → <strong>5:00 min/km</strong> (12,00 km/h)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instant pace <-> speed converter -->
+      <section class="card converter-card" aria-label="Convertisseur rapide allure et vitesse">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Convertisseur rapide</h2>
+            <p class="section-sub">Faites glisser ou saisissez une allure ou une vitesse pour convertir instantanément</p>
+          </div>
+        </div>
+
+        <div class="converter-row">
+          <div class="conv-box">
+            <span class="conv-label">Allure (min/km)</span>
+            <div class="conv-inputs">
+              <input id="convPaceMin" type="number" min="2" max="15" step="1" inputmode="numeric" value="5" aria-label="Convertisseur minutes par km" />
+              <span>:</span>
+              <input id="convPaceSec" type="number" min="0" max="59" step="1" inputmode="numeric" value="0" aria-label="Convertisseur secondes par km" />
+              <small>/km</small>
+            </div>
+          </div>
+
+          <div class="conv-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m16 3 4 4-4 4"/>
+              <path d="M20 7H4"/>
+              <path d="m8 21-4-4 4-4"/>
+              <path d="M4 17h16"/>
+            </svg>
+          </div>
+
+          <div class="conv-box">
+            <span class="conv-label">Vitesse (km/h)</span>
+            <div class="conv-inputs">
+              <input id="convSpeed" type="text" inputmode="decimal" value="12,00" aria-label="Convertisseur vitesse km/h" />
+              <small>km/h</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <input id="convSlider" type="range" min="6" max="24" step="0.1" value="12" aria-label="Curseur de vitesse en km/h" />
+          <div class="slider-scale tabular">
+            <span>6 km/h (10:00)</span>
+            <span>12 km/h (5:00)</span>
+            <span>18 km/h (3:20)</span>
+            <span>24 km/h (2:30)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom grid: Splits & History -->
+      <div class="bottom-grid">
+        <section class="card" aria-label="Temps de passage">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Temps de passage</h2>
+              <p class="section-sub" id="splitsSubtitle">Projections à 5:00 min/km (12,00 km/h)</p>
+            </div>
+            <div class="unit-toggle" role="tablist" aria-label="Vue des passages">
+              <button type="button" class="unit-btn active" data-splits-tab="races">Distances</button>
+              <button type="button" class="unit-btn" data-splits-tab="km">Km / km</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="splits-table">
+              <thead>
+                <tr>
+                  <th id="splitsColHeader">Distance</th>
+                  <th class="num">Temps cumulé</th>
+                  <th class="num" id="splitsExtraHeader">Part du parcours</th>
+                </tr>
+              </thead>
+              <tbody id="splitsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Historique des calculs">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Historique</h2>
+              <p class="section-sub" id="historyCount">Aucun calcul enregistré</p>
+            </div>
+            <button type="button" class="link-btn danger" id="clearHistoryBtn" hidden>Tout effacer</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Foulée · Fonctionne hors ligne dans votre navigateur (données enregistrées en local).
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

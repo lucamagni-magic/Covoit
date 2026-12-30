@@ -1,0 +1,18 @@
+{
+  "name": "Foulée — Calculateur de course à pied",
+  "short_name": "Foulée",
+  "description": "Calculez facilement votre distance, temps, allure (min/km) et vitesse (km/h) en course à pied.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1a44af",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
