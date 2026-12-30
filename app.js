@@ -1,4 +1,4 @@
-// LMA
+// LMA 2
 (function (global) {
   'use strict';
 
